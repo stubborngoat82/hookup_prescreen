@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hookup Compatibility Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+</head>
+<body>
+    <div class="quiz-container">
+        <h1 class="quiz-title">Hookup Compatibility Quiz</h1>
+        <p class="quiz-subtitle">Are you ready to find out if you're hookup material? </p>
+        
+        <form id="compatibilityForm">
+            <div class="personal-info">
+                <h3>Personal Information</h3>
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="age">Age</label>
+                    <input type="number" id="age" name="age" class="form-input" min="18" max="100">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-input">
+                </div>
+            </div>
+
+            <!-- Question 1: The Luggage Question -->
+            <div class="form-group">
+                <h3 class="question-title">1. The Luggage Question 🧳</h3>
+                <p class="question-subtitle">Are you traveling with luggage, a duffel bag, or any item larger than a backpack or man purse?</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="luggage" value="no-luggage" required>
+                        <span>No, I'm traveling light - just the essentials!</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="luggage" value="small-bag">
+                        <span>Just a small duffel - I'm practical like that</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="luggage" value="multiple-bags">
+                        <span>Multiple bags - I like to be prepared for anything</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="luggage" value="rolling-trunk">
+                        <span>Rolling trunk - I'm basically moving in! 🏆</span>
+                    </label>
+                </div>
+                <div class="text-input-group">
+                    <label class="form-label">If yes, please describe your bags and travel purpose:</label>
+                    <textarea name="luggage_details" placeholder="Tell me about your luggage situation..."></textarea>
+                </div>
+            </div>
+
+            <!-- Question 2: The Personal Space Check -->
+            <div class="form-group">
+                <h3 class="question-title">2. The Personal Space Check 🚗</h3>
+                <p class="question-subtitle">If our hookup was an Uber ride, are you more likely to request:</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="personal_space" value="no-talking" required>
+                        <span>"No talking" - I value my peace and quiet</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="personal_space" value="friendly-chat">
+                        <span>"Friendly chat" - I enjoy good conversation</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="personal_space" value="extended-ride">
+                        <span>"Please drive me around for three hours after" - I'm not ready for this to end</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 3: The Homebase Index -->
+            <div class="form-group">
+                <h3 class="question-title">3. The Homebase Index 🏠</h3>
+                <p class="question-subtitle">If you had to crash somewhere tonight, which would you choose:</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="homebase" value="own-place" required>
+                        <span>My own place - home is where the heart is</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="homebase" value="friends-couch">
+                        <span>A friend's couch - I'm flexible and social</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="homebase" value="nearest-wifi">
+                        <span>Wherever the nearest WiFi is - priorities!</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="homebase" value="stay-here">
+                        <span>"Do you mind if I stay here for... a while?" - I'm testing the waters</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 4: The Emotional Baggage Scan -->
+            <div class="form-group">
+                <h3 class="question-title">4. The Emotional Baggage Scan 💼</h3>
+                <p class="question-subtitle">If your feelings were carry-ons, how many would you bring to this trip?</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="emotional_baggage" value="hands-free" required>
+                        <span>None, I'm hands-free! - Living my best life</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="emotional_baggage" value="fanny-pack">
+                        <span>Just a fanny pack, for emergencies - Prepared but not overwhelming</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="emotional_baggage" value="arms-full">
+                        <span>My arms are full - I come with some history</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="emotional_baggage" value="airport-carousel">
+                        <span>I'm basically an airport carousel - Buckle up, buttercup!</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 5: The Goodbye Scenario -->
+            <div class="form-group">
+                <h3 class="question-title">5. The Goodbye Scenario 🎬</h3>
+                <p class="question-subtitle">When a hookup ends, what movie title best describes how you leave?</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="goodbye_style" value="gone-60-seconds" required>
+                        <span>"Gone in 60 Seconds" - Quick and efficient</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goodbye_style" value="call-me-later">
+                        <span>"Call Me By Your Name... Later" - Hopeful and romantic</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goodbye_style" value="titanic">
+                        <span>"Titanic" (may never let go) - Emotionally invested</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="goodbye_style" value="home-alone">
+                        <span>"Home Alone" (but do I live there?) - Confused but comfortable</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 6: The Financial Independence Pulse -->
+            <div class="form-group">
+                <h3 class="question-title">6. The Financial Independence Pulse 💳</h3>
+                <p class="question-subtitle">If brunch is over and it's time to split the check, what's your reaction?</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="financial_independence" value="already-venmoed" required>
+                        <span>"Already Venmo'd you—check your phone" - Independent and prepared</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="financial_independence" value="cover-me">
+                        <span>"Uh, wanna cover me this time?" - Hopeful and charming</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="financial_independence" value="owe-something">
+                        <span>"Does this mean I owe you something besides eggs?" - Playfully concerned</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 7: The Sleepover Reflex -->
+            <div class="form-group">
+                <h3 class="question-title">7. The Sleepover Reflex 🌙</h3>
+                <p class="question-subtitle">My ideal number of consecutive nights to sleep at a new friend's place is:</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="sleepover_reflex" value="zero" required>
+                        <span>Zero - I love my own bed</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sleepover_reflex" value="one">
+                        <span>One - Perfect amount of adventure</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sleepover_reflex" value="mail-forwarded">
+                        <span>Until I get my mail forwarded - I'm practically moved in</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Question 8: Drama Level -->
+            <div class="form-group">
+                <h3 class="question-title">8. Drama Level 🎭</h3>
+                <p class="question-subtitle">Pick your personal drama level:</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="drama_level" value="netflix-documentary" required>
+                        <span>Netflix documentary (low) - Calm and collected</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="drama_level" value="reality-tv">
+                        <span>Reality TV finale (moderate) - Some spice but manageable</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="drama_level" value="shakespearean-tragedy">
+                        <span>Shakespearean tragedy (run!) - Buckle up for the ride</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit My Compatibility Quiz
+            </button>
+
+            <div class="loading" id="loading">
+                <p>Processing your compatibility data... 💕</p>
+            </div>
+
+            <div class="result-message" id="resultMessage"></div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

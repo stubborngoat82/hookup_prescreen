@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+.email-container { 
+max-width: 600px; 
+margin: 0 auto; 
+font-family: Arial, sans-serif; 
+background: #fffcf2;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(37, 36, 34, 0.2);
+}
+
+.header { 
+background: #eb5e28; 
+color: #eb5e28; 
+padding: 30px; 
+text-align: center; 
+}
+
+.content { 
+padding: 30px; 
+background: #fffcf2; 
+color: #252422;
+line-height: 1.6;
+}
+
+.score-badge { 
+background: #eb5e28; 
+color: #fffcf2; 
+padding: 15px 30px; 
+border-radius: 50px; 
+display: inline-block; 
+font-size: 24px; 
+font-weight: bold; 
+margin: 20px 0;
+box-shadow: 0 4px 12px rgba(235, 94, 40, 0.3);
+}
+
+.response-item { 
+background: whitesmoke; 
+padding: 18px; 
+margin: 12px 0; 
+border-radius: 8px; 
+border: 4px solid #eb5e28; 
+color: #252422;
+font-size: 15px;
+}
+
+.response-item strong {
+color: #403d39;
+font-weight: 600;
+}
+
+.footer { 
+text-align: center; 
+padding: 25px 20px; 
+color: #403d39; 
+font-size: 12px; 
+background: rgba(204, 197, 185, 0.2);
+border-top: 1px solid #ccc5b9;
+}
+
+h1, h2, h3 {
+color: #252422;
+margin-bottom: 15px;
+}
+
+p {
+margin-bottom: 12px;
+color: #252422;
+}       </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>😈Hookup Pre-Screening Results😈</h1>
+        </div>
+        <div class="content">
+            <p>Hi <strong>${personalInfo.name}</strong>,</p>
+            <p>Thanks for taking our compatibility quiz! Here are your personalized results:</p>
+            
+            <div style="text-align: center;">
+                <div class="score-badge">Score: ${compatibilityScore}/100</div>
+            </div>
+            
+            <h3 style="color: #2c3e50; margin-top: 30px;">📊 Your Compatibility Profile:</h3>
+            
+            <div class="response-item">
+                <strong>🧳 Luggage Style:</strong> ${responses.luggage || 'Not specified'}
+                ${responses.luggageDetails ? `<br><em>"${responses.luggageDetails}"</em>` : ''}
+            </div>
+            <div class="response-item">
+                <strong>👥 Personal Space:</strong> ${responses.personalSpace || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>🏠 Home Base Preference:</strong> ${responses.homebase || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>💼 Emotional Baggage Level:</strong> ${responses.emotionalBaggage || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>🎬 Goodbye Style:</strong> ${responses.goodbyeStyle || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>💳 Financial Independence:</strong> ${responses.financialIndependence || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>🌙 Sleepover Preference:</strong> ${responses.sleepoverReflex || 'Not specified'}
+            </div>
+            <div class="response-item">
+                <strong>🎭 Drama Level:</strong> ${responses.dramaLevel || 'Not specified'}
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: linear-gradient(45deg, #ff6b6b22, #4ecdc422); border-radius: 10px; text-align: center;">
+                <h3 style="color: #2c3e50;">🎯 What This Means:</h3>
+                <p style="font-size: 16px; line-height: 1.6;">
+${compatibilityScore >= 80 ? 'Solid choice - low drama, knows what they want, respects boundaries. The kind of guy who actually leaves when he says he will.' :
+compatibilityScore >= 60 ? 'Pretty straightforward - good balance of fun and chill. Won\'t blow up your phone or show up uninvited.' :
+compatibilityScore >= 40 ? 'Bit of a wildcard - might be memorable for the right reasons, or the wrong ones. Proceed with your eyes open.' :
+'High maintenance alert - probably has opinions about your coffee choices and will definitely overstay. Could be fun if you\'re into chaos.'}
+</p>
+            </div>
+            
+            <p style="margin-top: 30px;">Keep being your amazing self! 💕</p>
+        </div>
+        <div class="footer">
+            <p>Quiz completed on ${new Date(timestamp).toLocaleDateString()}</p>
+            <p>This email was sent from your compatibility quiz system.</p>
+        </div>
+    </div>
+</body>
+</html>
